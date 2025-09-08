@@ -17,13 +17,16 @@ import com.rowanmcalpin.nextftc.pedro.PedroOpMode;
 import pedroPathing.AutoSubsystems.Outtake.Slides;
 import pedroPathing.constants.*;
 
+import subsystems.Intake;
 import util.RobotConstants;
+import util.RobotHardware;
 
 
 @Autonomous(name = "First Write", group = "Examples")
 public class Bucket extends OpMode {
 
     private Follower follower;
+    private final RobotHardware robot = RobotHardware.getInstance();
     private Timer pathTimer, actionTimer, opmodeTimer;
     private double initX = RobotConstants.Auto.initX;
     private double initY = RobotConstants.Auto.initY;
@@ -151,6 +154,8 @@ public class Bucket extends OpMode {
         switch (pathState) {
             case 0:
                 follower.followPath(scorePreload);
+                robot.intake.setClawState(Intake.ClawState.CLOSED);
+                robot.intake.setClawState(Intake.ClawState.OPEN);
 //                slides.toScoreBucket();
                 setPathState(1);
                 break;
